@@ -1,0 +1,17 @@
+{
+  "id": "/str-analyzer/",
+  "scope": "/str-analyzer/",
+  "start_url": "/str-analyzer/",
+  "name": "STR 사례 분석기",
+  "short_name": "STR분석",
+  "description": "STR 사례 분석기 — 박상원 (개인 제작)",
+  "lang": "ko",
+  "display": "standalone",
+  "theme_color": "#0d7a5f",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

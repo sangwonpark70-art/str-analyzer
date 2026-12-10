@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>STR 사례 분석기 v3.5.35</title>
+<title>STR 사례 분석기 v3.5.36</title>
 <style>
   :root{
     --bg:#eef2f7; --card:#ffffff; --field:#f6f8fc; --line:#dce3ec; --line2:#c6d0dd;
@@ -247,8 +247,8 @@
 <div class="wrap">
   <header>
     <div class="kicker">의심거래보고 검토 보조 · 금융기관</div>
-    <h1>STR 사례 분석기 <span class="v">v3.5.35</span></h1>
-    <div class="verchip" id="verChip">STR 사례 분석기 · v3.5.35 · 2026-12-08판 · 외부 데이터: 공개정보 조회(PIP, 선택) · 외부 AI 사용(분석·사진 인식)</div>
+    <h1>STR 사례 분석기 <span class="v">v3.5.36</span></h1>
+    <div class="verchip" id="verChip">STR 사례 분석기 · v3.5.36 · 2026-12-10판 · 외부 데이터: 공개정보 조회(PIP, 선택) · 외부 AI 사용(분석·사진 인식)</div>
     <p class="sub">사례를 붙여넣으면 개인정보를 가린 뒤 위험도(0~100)·유형·의견서를 만듭니다. 1차 선별(트리아지) 후 세부 분석으로 이어집니다.</p>
     <span class="badge"><i></i> 개인정보 가림(비식별화) 후 분석 · 결과에서 자동 복원</span>
   </header>
@@ -678,9 +678,9 @@
   </div>
 
   <footer>
-    STR 사례 분석기 v3.5.35(2026-12-08판) · 0~100 엔진 + 고객사 척도 환산 · 트리아지/세부분석 · 사진 인식(외부AI/로컬) — 보조 도구이며 <b>최종 판단은 담당자 책임</b>입니다.<br>
+    STR 사례 분석기 v3.5.36(2026-12-10판) · 0~100 엔진 + 고객사 척도 환산 · 트리아지/세부분석 · 사진 인식(외부AI/로컬) — 보조 도구이며 <b>최종 판단은 담당자 책임</b>입니다.<br>
     업권별(보험·은행·저축은행·상호금융공제·증권·전자금융·기타) STR 유형 라이브러리 기반. 데모 단계: 규칙기반 비식별 + AI 의견. 상용 시 온프레·정밀 비식별화로 고도화.<br>
-    문의할 때는 화면 맨 위 판 표기(예: v3.5.35 · 2026-12-08판)와 의견서 끝 각인 줄을 함께 알려 주세요.
+    문의할 때는 화면 맨 위 판 표기(예: v3.5.36 · 2026-12-10판)와 의견서 끝 각인 줄을 함께 알려 주세요.
     <div class="refdata" id="refData"></div>
   </footer>
 </div>
@@ -1873,7 +1873,7 @@ function renderFiuCandidates(){
   if(_link) rows += '<div class="fiurow"><span class="chip">보고서 전용 입력</span>'+_link+'</div>';
   if(!rows&&!narr.length) return '';
   const tail=narr.length?`<div class="fiuline mut" style="margin-top:8px"><b>VI-5 31)</b> 서술 대상 ${narr.length}건 — ${esc(narr.join(' / '))}</div>`:'';
-  return `<div class="sec">FIU 서식 코드 후보 <span style="font-size:11px;font-weight:500;color:var(--faint)">별지 제1호 · 변환표 v0.2 · ${esc(sector)}</span></div>`
+  return `<div class="sec">FIU 서식 코드 후보 <span style="font-size:11px;font-weight:500;color:var(--faint)">별지 제1호 · 변환표 ${esc(FIU_CODEMAP.meta.version)} · ${esc(sector)}</span></div>`
     +`<div class="block" style="white-space:normal">${renderFiuProduct()}${rows}${tail}`
     +`<div class="fiunote" style="margin-left:0;margin-top:10px">※ 「직접」만 선택 상태로 제시한다. 「판단」·「담당자 입력」은 추천이며 최종 선택은 담당자 몫이다(변환표 §6-9). 「서식 대응 없음」은 VI-5 31) 서술로 기재한다. <b>체크한 항목만 의견서 「FIU 4단」에 실린다.</b></div>${_fincenShown?fincenNotice():''}</div>`;
 }
@@ -3509,7 +3509,7 @@ function copyOut(){
 // v3.5.32(2026-11-17): 유형 라이브러리 기준일 = 2026-07-01(v3.2 이후 무변경 — v3.2·v3.3.1·v3.5.3·v3.5.31 해당 블록 MD5 4F3EBD49 동일).
 // v3.5.31(2026-11-17): 통합지침 §3-2 — 버전 칩·의견서 각인·참조 데이터 표시(기준일·경과일·임계 ⚠, 「최신」 단정 금지).
 // 각인은 의견서 보기(전체 복사) 산출물에만 붙인다 — FIU 입력용 복사·바로 복사(입력용)는 서식에 붙일 본문만 나가야 하므로 각인 없음.
-var APP_VER='v3.5.35', APP_DATE='2026-12-08', REF_WARN_DAYS=90;
+var APP_VER='v3.5.36', APP_DATE='2026-12-10', REF_WARN_DAYS=90;
 var STAMP_PREFIX='— STR 사례 분석기 ';
 function seoulNow(){
   try{ return new Date().toLocaleString('sv-SE',{timeZone:'Asia/Seoul',hour12:false}).slice(0,16); }
@@ -4126,6 +4126,7 @@ pip_keyStatus();
 })();
 </script>
 <!-- v3.5.35(2026-12-08): PWA — 앱 설치(manifest)·서비스워커 등록·새 판 띠. 난독화 대상 아님. -->
+<!-- v3.5.36(2026-12-10): FIU 서식 코드 후보 제목줄 판 표기를 고정 「v0.2」에서 FIU_CODEMAP.meta.version(v0.3)으로. -->
 <div id="swUpdateBar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0d7a5f;color:#fff;padding:10px 16px;text-align:center;font-size:14px">새 버전이 있습니다 · <a href="#" id="swReload" style="color:#fff;font-weight:700;text-decoration:underline">새로고침</a></div>
 <script>
 (function(){
